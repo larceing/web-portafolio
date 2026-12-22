@@ -53,7 +53,8 @@ const PERFIL_GOOGLE = 'https://g.page/r/CSpmSyzqUmGJEBM';
 // web (/m/, ver nginx.conf) porque los bloqueadores frenan cloud.umami.is.
 // data-domains: solo cuenta visitas en arcedatalab.com; en DEV y en las rutas
 // del servidor no envía nada.
-const UMAMI = '<script defer src="/m/s.js" data-website-id="2dd567c3-cac8-4f2f-b4ce-641a2c956a71" data-host-url="/m" data-domains="arcedatalab.com"></script>';
+// La dirección del script es relativa, como todas: la web también vive bajo /web/.
+const umami = (raiz) => `<script defer src="${raiz}m/s.js" data-website-id="2dd567c3-cac8-4f2f-b4ce-641a2c956a71" data-host-url="/m" data-domains="arcedatalab.com"></script>`;
 const INSTAGRAM = 'https://www.instagram.com/henry_arce_dev/';
 // Enlace de WhatsApp con el mensaje del diagnóstico ya escrito.
 const WHATSAPP_DIAGNOSTICO = WHATSAPP + '?text=' + encodeURIComponent('Hola Henry, quiero pedir presupuesto para mi empresa. Te cuento: ');
@@ -1518,7 +1519,7 @@ ${p.soloEs ? '' : SELECTOR.map(x => '  <link rel="alternate" hreflang="' + x.lan
   <script type="application/ld+json">${jsonLd(p.datos)}</script>
   <link rel="preload" href="${p.raiz}fuentes/robotoflex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${p.raiz}css/estilos.css?v=${VERSION_CSS}">
-  ${UMAMI}
+  ${umami(p.raiz)}
 </head>
 
 <body>

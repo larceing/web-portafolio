@@ -29,6 +29,7 @@ COPY lab /usr/share/nginx/html/lab
 COPY plantillas /usr/share/nginx/html/plantillas
 COPY .well-known /usr/share/nginx/html/.well-known
 RUN mkdir -p /usr/share/nginx/html/version \
- && echo "{\"version\": \"$APP_VERSION\"}" > /usr/share/nginx/html/version/index.json
+ && echo "{\"version\": \"$APP_VERSION\"}" > /usr/share/nginx/html/version/index.json \
+ && echo "{\"ok\": true, \"app\": \"web\", \"version\": \"$APP_VERSION\"}" > /usr/share/nginx/html/version/salud.json
 
-HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1/version/ >/dev/null || exit 1
+HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1/api/health >/dev/null || exit 1
