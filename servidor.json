@@ -5,9 +5,30 @@
   "puerto": 80,
   "prefijo": "quitar",
   "version": "version/",
+  "icono": "img/monograma.svg",
   "despliegue": {
     "tipo": "servidor",
     "imagen": "ghcr.io/larceing/web-portafolio",
     "memoria_mb": 64
+  },
+  "estandar": "bloqueo",
+  "ficha": {
+    "dueno": "Arce Data Lab",
+    "descripcion": "La web pública de Arce Data Lab: servicios, proyectos, novedades y laboratorio, en español, inglés y chino.",
+    "criticidad": "alta",
+    "datos": [
+      "publicos"
+    ]
+  },
+  "conexiones": {
+    "base_de_datos": "ninguna",
+    "consume": [
+      {
+        "servicio": "n8n",
+        "para": "Las últimas novedades. Sin él se ve la copia que lleva la web",
+        "variables": []
+      }
+    ],
+    "ofrece": []
   }
 }

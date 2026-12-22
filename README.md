@@ -111,7 +111,7 @@ clases, ids y el script no llevan «linkedin» en el nombre: los filtros de Brav
 ## Cambiar el aspecto
 
 `css/estilos.css`. Los colores y las tipografías están al principio, en `:root`: página blanca,
-tinta oscura, un azul de acento, titulares en Barlow Condensed y texto en IBM Plex Sans.
+tinta oscura, un azul de acento, con Roboto Flex en titulares y texto (en `fuentes/`, servida por la propia web).
 
 ## Laboratorio (`lab/`)
 
@@ -135,7 +135,11 @@ conservar en `lab/index.html` las dos líneas de `presentar.*` y el enlace `menu
 
 `cabeceras.conf` reúne las cabeceras (CSP incluida) y se incluye en `nginx.conf` en el `server` y
 en cada `location` con su propio `add_header`, porque nginx no las hereda en ese caso. La CSP solo
-abre las fuentes de Google y los marcos de `https://www.linkedin.com`.
+abre los marcos de `https://www.linkedin.com` y las novedades de n8n.
+
+## Versión y salud
+
+`/version/` dice la versión puesta y `/api/health`, si la web está bien. Las pregunta Ajustes.
 
 ## Publicar
 
